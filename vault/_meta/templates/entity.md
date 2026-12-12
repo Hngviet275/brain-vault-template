@@ -1,14 +1,14 @@
 ---
 type: entity
 project: 
-kind: client | partner | person | product
+kind: 
 aliases: []
 updated: YYYY-MM-DDTHH:mm
 by: 
 ---
 # 
 
-<!-- Create a page once the entity appears in 2+ files. Max ~80 lines. No home addresses, bank details or ID numbers. -->
+<!-- kind: pick exactly one of client | partner | person | product. Create a page once the entity appears in 2+ files. Max ~80 lines. No home addresses, bank details or ID numbers. -->
 ## Summary
 <!-- 3–6 lines summarised from the lines below. -->
 

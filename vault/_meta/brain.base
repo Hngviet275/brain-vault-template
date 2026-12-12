@@ -3,20 +3,21 @@ filters:
     - file.ext == "md"
     - not:
         - file.inFolder("_meta")
+        - file.inFolder("archive")
 properties:
-  project:
+  note.project:
     displayName: Project
-  status:
+  note.status:
     displayName: Status
-  owner:
+  note.owner:
     displayName: Owner
-  waiting_on:
+  note.waiting_on:
     displayName: Waiting on
-  from:
+  note.from:
     displayName: From
-  updated:
+  note.updated:
     displayName: Updated
-  created:
+  note.created:
     displayName: Created
 views:
   - type: table

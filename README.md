@@ -27,7 +27,8 @@ vault/
 │       ├── decisions/       1 file = 1 decision
 │       ├── notes/           long-lived knowledge
 │       │   └── entities/    one page per client, partner, person or product
-│       └── log/YYYY-MM.md   append-only activity log
+│       └── log/             append-only activity log, one file per month
+│                            (create YYYY-MM.md on the first entry)
 ├── archive/                 read-only storage for retired material
 └── _meta/
     ├── brain.base           dashboard queries (Obsidian Bases)
@@ -35,19 +36,19 @@ vault/
                              (templates/vi/ = Vietnamese headings)
 ```
 
-Heavy or regenerable files (images, video, PDFs, datasets, builds, `node_modules`) do **not** go in the vault. Keep them in a sibling folder, e.g. `../brain-files/projects/<slug>/{artifacts,external,scratch}/`, and link to them with absolute paths.
+Heavy or regenerable files (images, video, PDFs, datasets, builds, `node_modules`) do **not** go in the vault. Keep them in a separate folder such as `brain-files/projects/<slug>/{artifacts,external,scratch}/`, and refer to them by that relative form (`brain-files/projects/acme/artifacts/logo-v2.png`). Each machine decides where `brain-files/` lives. This keeps notes portable and avoids leaking local usernames or folder names when you share a note.
 
 ## Conventions
 
 | Topic | Rule |
 |---|---|
 | File name = ID | `YYYY-MM-DD-slug.md` for tasks, decisions, inbox items and dated notes. Living notes (pricing, checklists) use a plain name and get overwritten when stale. |
-| Links | Dated files: `[[YYYY-MM-DD-slug]]`. Everything else: full path from the vault root, e.g. `[[projects/acme/notes/pricing\|pricing]]`, because plain names can collide across projects. |
+| Links | Dated files: `[[YYYY-MM-DD-slug]]` as long as that name is unique in the vault. Everything else, and any dated name that could collide (same slug in two projects): full path from the vault root, e.g. `[[projects/acme/notes/pricing\|pricing]]`. Plain names can silently point to the wrong file. |
 | Frontmatter | Keys and values in English (they drive the dashboard). Body text in any language. |
 | Time | One fixed time zone. Frontmatter `YYYY-MM-DDTHH:mm`, body `YYYY-MM-DD HH:mm`. |
 | Identity | `by:` / `from:` use `<tool>@<where>`, e.g. `claude-code@main`, `codex@feature-x`, `human`. |
 | Append-only | Task `## Thread` and `log/` are append-only. Never rewrite someone else's line. |
-| Nothing is deleted | Abandoned task → `status: dropped`. Old decision → `status: superseded` + `superseded_by`. |
+| Nothing is deleted | Abandoned task → `status: dropped`. Old decision → `status: superseded` + `superseded_by`. Triaged inbox items move to `archive/`. |
 | Facts vs. judgments | A fact has a source. A judgment is your own inference: put it under `## Judgments` with confidence (`high`/`medium`/`low`), last-checked date and basis. Only a human-confirmed choice becomes a decision. |
 | No secrets | Never store tokens, passwords, account numbers or ID documents. |
 
@@ -58,7 +59,7 @@ todo → doing ⇄ needs-reply / blocked → review → done
                                               ↘ dropped
 ```
 
-- `needs-reply` and `blocked` require `waiting_on` (who must answer or unblock).
+- `needs-reply` and `blocked` require `waiting_on` (who must answer or unblock). Use the exact value `human` when it is waiting on you: that is what puts it in the **Waiting on me** view; any other value shows under **Waiting on others**.
 - Whoever does the work stops at `review` and pastes real verification output in `## Result`. A human (or whoever you designate) sets `done`.
 
 ### Log line
@@ -67,13 +68,15 @@ todo → doing ⇄ needs-reply / blocked → review → done
 YYYY-MM-DD HH:mm | <identity> | [[task]] | <new status> | <one-sentence result>
 ```
 
+`[[task]]` follows the link rule above.
+
 ## Getting started
 
-1. Copy `vault/` to where you want your notes (or open it directly as an Obsidian vault).
-2. Rename `projects/example-project/` to your first project slug.
-3. Fill `STATE.md` from `_meta/templates/state.md`.
-4. Write a short rules file for your agents (e.g. `AGENTS.md` / `CLAUDE.md` at the vault root) that says what they may read, what they may write, and that they must use these templates. This repo deliberately does not ship one: rules depend on your tools and team.
-5. Optional: set Obsidian's template folder to `_meta/templates`, and enable the Bases core plugin to see `Home.md` dashboards.
+1. Copy `vault/` to where you want your notes and open it as an Obsidian vault (Settings → Core plugins → enable **Bases** and **Templates**; set the template folder to `_meta/templates`).
+2. Rename `projects/example-project/` to your first project slug, e.g. `acme`.
+3. In `projects/acme/STATE.md`, change `project: example-project` to `project: acme` and fill in the current goal.
+4. Create your first task: a new file `projects/acme/tasks/YYYY-MM-DD-first-task.md` from the `task` template, with `project: acme` and `status: todo`. Open `Home.md`: it should appear under **Active**.
+5. Write a short rules file for your agents (e.g. `AGENTS.md` / `CLAUDE.md` at the vault root) that says what they may read, what they may write, and that they must use these templates. This repo deliberately does not ship one: rules depend on your tools and team.
 
 ## License
 

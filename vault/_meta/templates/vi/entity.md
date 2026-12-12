@@ -1,14 +1,14 @@
 ---
 type: entity
 project: 
-kind: client | partner | person | product
+kind: 
 aliases: []
 updated: YYYY-MM-DDTHH:mm
 by: 
 ---
 # 
 
-<!-- Tạo trang khi thực thể được nhắc ở từ 2 file trở lên. Tối đa ~80 dòng. Không ghi địa chỉ nhà, số tài khoản, giấy tờ tuỳ thân. -->
+<!-- kind: chọn đúng một trong client | partner | person | product. Tạo trang khi thực thể được nhắc ở từ 2 file trở lên. Tối đa ~80 dòng. Không ghi địa chỉ nhà, số tài khoản, giấy tờ tuỳ thân. -->
 ## Tóm tắt
 <!-- 3–6 dòng, tổng hợp từ các dòng bên dưới. -->
 

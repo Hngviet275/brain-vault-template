@@ -7,7 +7,7 @@ waiting_on:
 created: YYYY-MM-DDTHH:mm
 updated: YYYY-MM-DDTHH:mm
 ---
-<!-- status: todo | doing | needs-reply | blocked | review | done | dropped. needs-reply/blocked phải điền waiting_on. -->
+<!-- status: todo | doing | needs-reply | blocked | review | done | dropped. needs-reply/blocked phải điền waiting_on; chờ chính bạn thì ghi waiting_on: human (hiện ở "Waiting on me"). -->
 ## Mục tiêu
 <!-- 1–2 câu: kết quả cần đạt, không phải cách làm. -->
 
