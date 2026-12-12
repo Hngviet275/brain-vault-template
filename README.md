@@ -36,7 +36,7 @@ vault/
                              (templates/vi/ = Vietnamese headings)
 ```
 
-Heavy or regenerable files (images, video, PDFs, datasets, builds, `node_modules`) do **not** go in the vault. Keep them in a separate folder such as `brain-files/projects/<slug>/{artifacts,external,scratch}/`, and refer to them by that relative form (`brain-files/projects/acme/artifacts/logo-v2.png`). Each machine decides where `brain-files/` lives. This keeps notes portable and avoids leaking local usernames or folder names when you share a note.
+Heavy or regenerable files (images, video, PDFs, datasets, builds, `node_modules`) do **not** go in the vault. Keep them in a separate folder such as `brain-files/projects/<slug>/{artifacts,external,scratch}/`, and refer to them by that relative form (`brain-files/projects/acme/artifacts/logo-v2.png`). Each machine decides where `brain-files/` lives. When you switch machines, keep the reference as written and resolve it from that machine's `brain-files/` folder. Sharing a note then never leaks local usernames or folder names.
 
 ## Conventions
 
@@ -75,7 +75,7 @@ YYYY-MM-DD HH:mm | <identity> | [[task]] | <new status> | <one-sentence result>
 1. Copy `vault/` to where you want your notes and open it as an Obsidian vault (Settings → Core plugins → enable **Bases** and **Templates**; set the template folder to `_meta/templates`).
 2. Rename `projects/example-project/` to your first project slug, e.g. `acme`.
 3. In `projects/acme/STATE.md`, change `project: example-project` to `project: acme` and fill in the current goal.
-4. Create your first task: a new file `projects/acme/tasks/YYYY-MM-DD-first-task.md` from the `task` template, with `project: acme` and `status: todo`. Open `Home.md`: it should appear under **Active**.
+4. Create your first task: a new file `projects/acme/tasks/YYYY-MM-DD-first-task.md` from the `task` template, with `project: acme`, `status: todo`, and real `created`/`updated` timestamps. Open `Home.md`: it should appear under **Active**.
 5. Write a short rules file for your agents (e.g. `AGENTS.md` / `CLAUDE.md` at the vault root) that says what they may read, what they may write, and that they must use these templates. This repo deliberately does not ship one: rules depend on your tools and team.
 
 ## License

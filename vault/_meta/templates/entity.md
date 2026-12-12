@@ -1,7 +1,7 @@
 ---
 type: entity
 project: 
-kind: 
+kind:
 aliases: []
 updated: YYYY-MM-DDTHH:mm
 by: 

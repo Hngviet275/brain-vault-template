@@ -36,7 +36,7 @@ vault/
                              (templates/vi/ = tiêu đề tiếng Việt)
 ```
 
-File nặng hoặc tạo lại được (ảnh, video, PDF, bộ dữ liệu, bản build, `node_modules`) **không** để trong vault. Để ở một thư mục riêng như `brain-files/projects/<slug>/{artifacts,external,scratch}/` và ghi trong note theo dạng tương đối đó (`brain-files/projects/acme/artifacts/logo-v2.png`). Mỗi máy tự chọn nơi đặt `brain-files/`. Nhờ vậy note chuyển máy không hỏng link, và khi chia sẻ note không lộ tên người dùng hay tên thư mục trên máy.
+File nặng hoặc tạo lại được (ảnh, video, PDF, bộ dữ liệu, bản build, `node_modules`) **không** để trong vault. Để ở một thư mục riêng như `brain-files/projects/<slug>/{artifacts,external,scratch}/` và ghi trong note theo dạng tương đối đó (`brain-files/projects/acme/artifacts/logo-v2.png`). Mỗi máy tự chọn nơi đặt `brain-files/`. Khi chuyển máy, giữ nguyên đường dẫn tham chiếu trong note và tra từ thư mục `brain-files/` trên máy đó. Chia sẻ note cũng không lộ tên người dùng hay tên thư mục trên máy.
 
 ## Quy ước
 
@@ -75,7 +75,7 @@ YYYY-MM-DD HH:mm | <danh tính> | [[task]] | <status mới> | <1 câu kết qu�
 1. Chép thư mục `vault/` tới nơi bạn muốn để note và mở làm vault Obsidian (Settings → Core plugins → bật **Bases** và **Templates**; đặt thư mục template là `_meta/templates/vi`).
 2. Đổi tên `projects/example-project/` thành slug dự án đầu tiên, vd. `acme`.
 3. Trong `projects/acme/STATE.md`, đổi `project: example-project` thành `project: acme` và điền mục tiêu hiện tại (mẫu tiêu đề tiếng Việt: `_meta/templates/vi/state.md`).
-4. Tạo task đầu tiên: file mới `projects/acme/tasks/YYYY-MM-DD-first-task.md` từ template `task`, với `project: acme` và `status: todo`. Mở `Home.md`: task phải hiện ở mục **Active**.
+4. Tạo task đầu tiên: file mới `projects/acme/tasks/YYYY-MM-DD-first-task.md` từ template `task`, với `project: acme`, `status: todo` và điền giờ thật cho `created`/`updated`. Mở `Home.md`: task phải hiện ở mục **Active**.
 5. Viết một file luật ngắn cho agent (vd. `AGENTS.md` / `CLAUDE.md` ở gốc vault): được đọc gì, được ghi gì, phải dùng template nào. Repo cố ý không kèm file này vì luật phụ thuộc công cụ và đội của bạn.
 
 ## Giấy phép
