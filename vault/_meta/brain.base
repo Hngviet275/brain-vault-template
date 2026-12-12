@@ -1,0 +1,100 @@
+filters:
+  and:
+    - file.ext == "md"
+    - not:
+        - file.inFolder("_meta")
+properties:
+  project:
+    displayName: Project
+  status:
+    displayName: Status
+  owner:
+    displayName: Owner
+  waiting_on:
+    displayName: Waiting on
+  from:
+    displayName: From
+  updated:
+    displayName: Updated
+  created:
+    displayName: Created
+views:
+  - type: table
+    name: Waiting on me
+    filters:
+      and:
+        - type == "task"
+        - waiting_on == "human"
+        - status == "needs-reply" || status == "blocked"
+    order:
+      - file.name
+      - project
+      - owner
+      - updated
+    sort:
+      - property: updated
+        direction: DESC
+  - type: table
+    name: In review
+    filters:
+      and:
+        - type == "task"
+        - status == "review"
+    order:
+      - file.name
+      - project
+      - owner
+      - updated
+    sort:
+      - property: updated
+        direction: DESC
+  - type: table
+    name: Waiting on others
+    filters:
+      and:
+        - type == "task"
+        - status == "needs-reply" || status == "blocked"
+        - waiting_on != "human"
+    order:
+      - file.name
+      - status
+      - owner
+      - waiting_on
+      - updated
+  - type: table
+    name: Active
+    filters:
+      and:
+        - type == "task"
+        - status == "doing" || status == "todo"
+    groupBy:
+      property: owner
+      direction: ASC
+    order:
+      - file.name
+      - status
+      - project
+      - updated
+  - type: table
+    name: Inbox
+    filters:
+      and:
+        - type == "inbox"
+    order:
+      - file.name
+      - from
+      - project
+      - created
+  - type: table
+    name: Decisions
+    filters:
+      and:
+        - type == "decision"
+        - status == "active"
+    order:
+      - file.name
+      - project
+      - created
+    sort:
+      - property: created
+        direction: DESC
